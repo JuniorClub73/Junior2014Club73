@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юниор 2014/2015 «Новое Поколение» — Ульяновск</title>
+<style>
+  :root {
+    --primary: #123a8a;
+    --accent: #ffd23f;
+    --dark: #0a1733;
+    --light: #f4f6fb;
+    --gray: #6b758a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--light); color: var(--dark); line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--dark));
+    color: #fff; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,.25);
+  }
+  .nav { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+  .logo .ball { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #ddd); display: grid; place-items: center; font-size: 1.1rem; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { font-weight: 600; font-size: .9rem; transition: color .2s; }
+  nav a:hover { color: var(--accent); }
+  .burger { display: none; font-size: 1.8rem; cursor: pointer; background: none; border: none; color: #fff; }
+
+  .hero {
+    background: linear-gradient(rgba(10,23,51,.82), rgba(18,58,138,.88)),
+      url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1600') center/cover;
+    color: #fff; text-align: center; padding: 100px 20px; position: relative; overflow: hidden;
+  }
+  .hero::after { content: ''; position: absolute; bottom: -60px; left: 0; right: 0; height: 120px; background: var(--light); border-radius: 50% 50% 0 0; }
+  .hero .badge { display: inline-block; background: var(--accent); color: var(--dark); padding: 6px 16px; border-radius: 30px; font-weight: 700; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(1.8rem, 5.5vw, 3.2rem); font-weight: 900; margin-bottom: 10px; }
+  .hero p { font-size: 1.1rem; max-width: 640px; margin: 0 auto 28px; opacity: .92; }
+  .btn { display: inline-block; background: var(--accent); color: var(--dark); padding: 14px 34px; border-radius: 40px; font-weight: 800; transition: transform .2s, box-shadow .2s; box-shadow: 0 6px 20px rgba(255,210,63,.35); }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(255,210,63,.5); }
+
+  section { max-width: 1200px; margin: 0 auto; padding: 70px 20px; }
+  .section-title { text-align: center; font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: var(--gray); margin-bottom: 45px; }
+  .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); border-radius: 2px; margin: 14px auto 0; }
+
+  .group-title { font-size: 1.25rem; font-weight: 800; margin: 34px 0 16px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+  .group-title::before { content: ''; width: 8px; height: 22px; background: var(--accent); border-radius: 4px; }
+  .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(18,58,138,.08); transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(18,58,138,.16); }
+  .card .photo { height: 130px; background: linear-gradient(135deg, var(--primary), #2a5fd0); display: grid; place-items: center; color: #fff; font-size: 2.4rem; font-weight: 900; }
+  .card .info { padding: 14px; text-align: center; }
+  .card .info h3 { font-size: 1rem; margin-bottom: 4px; }
+  .card .info .pos { color: var(--primary); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; }
+
+  .matches { display: grid; gap: 14px; }
+  .match { background: #fff; border-radius: 14px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; box-shadow: 0 4px 16px rgba(18,58,138,.07); border-left: 5px solid var(--primary); }
+  .match.upcoming { border-left-color: var(--accent); }
+  .match .teams { font-weight: 800; font-size: 1.02rem; }
+  .match .date { color: var(--gray); font-size: .85rem; margin-top: 4px; }
+  .match .score { background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 10px; font-weight: 900; white-space: nowrap; }
+  .match.upcoming .score { background: var(--accent); color: var(--dark); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(18,58,138,.08); }
+  th { background: var(--primary); color: #fff; padding: 14px; text-align: left; font-size: .9rem; }
+  td { padding: 13px 14px; border-bottom: 1px solid #eef2f8; font-size: .95rem; }
+  tr:last-child td { border-bottom: none; }
+  tr.highlight { background: #fffbe6; font-weight: 700; }
+  tr.highlight td:first-child { border-left: 4px solid var(--accent); }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .info-card { background: #fff; border-radius: 16px; padding: 26px; text-align: center; box-shadow: 0 6px 20px rgba(18,58,138,.08); }
+  .info-card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+  .info-card h4 { font-size: 1.05rem; margin-bottom: 6px; }
+  .info-card p { color: var(--gray); font-size: .9rem; word-break: break-word; }
+  .info-card a { color: var(--primary); font-weight: 700; }
+  .info-card a:hover { color: var(--accent); }
+
+  footer { background: var(--dark); color: #b9c4dc; text-align: center; padding: 34px 20px; margin-top: 40px; }
+  footer .socials { display: flex; justify-content: center; gap: 18px; margin-bottom: 14px; font-size: 1.4rem; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--dark); flex-direction: column; gap: 0; padding: 10px 0; }
+    nav ul.open { display: flex; }
+    nav ul li { padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .burger { display: block; }
+    .match { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <div class="ball">⚽</div>
+      Юниор <span>2014/2015</span>
+    </div>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#team">Состав</a></li>
+        <li><a href="#coach">Тренер</a></li>
+        <li><a href="#scorers">Бомбардиры</a></li>
+        <li><a href="#matches">Матчи</a></li>
+        <li><a href="#links">Ссылки</a></li>
+        <li><a href="#info">О команде</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <span class="badge">Ульяновск · Новое Поколение</span>
+  <h1>Юниор 2014/2015</h1>
+  <p>Детская футзальная команда «Новое Поколение». Турнир «Империя футзала» и зимнее первенство U-13 Федерации футзала Ульяновской области.</p>
+  <a href="#team" class="btn">Наш состав</a>
+</section>
+
+<section id="team">
+  <h2 class="section-title">Состав команды</h2>
+  <p class="section-sub">Игроки «Юниор 2014/2015»</p>
+
+  <div class="group-title">Вратарь</div>
+  <div class="players">
+    <div class="card"><div class="photo">ЯМ</div><div class="info"><h3>Ярослав Митрушев</h3><div class="pos">Вратарь</div></div></div>
+  </div>
+
+  <div class="group-title">Защитники</div>
+  <div class="players">
+    <div class="card"><div class="photo">КП</div><div class="info"><h3>Кирилл Плетнёв</h3><div class="pos">Защитник</div></div></div>
+    <div class="card"><div class="photo">ММ</div><div class="info"><h3>Матвей Мельников</h3><div class="pos">Защитник</div></div></div>
+    <div class="card"><div class="photo">СС</div><div class="info"><h3>Саша Серебряников</h3><div class="pos">Защитник</div></div></div>
+    <div class="card"><div class="photo">СБ</div><div class="info"><h3>Саша Бакулин</h3><div class="pos">Защитник</div></div></div>
+  </div>
+
+  <div class="group-title">Вингеры</div>
+  <div class="players">
+    <div class="card"><div class="photo">СД</div><div class="info"><h3>Давид Старков</h3><div class="pos">Вингер</div></div></div>
+    <div class="card"><div class="photo">ДН</div><div class="info"><h3>Никита Дугалёв</h3><div class="pos">Вингер · ⚽ 1</div></div></div>
+    <div class="card"><div class="photo">СМ</div><div class="info"><h3>Матвей Савельев</h3><div class="pos">Вингер · ⚽ 1</div></div></div>
+  </div>
+
+  <div class="group-title">Полузащитники</div>
+  <div class="players">
+    <div class="card"><div class="photo">КП</div><div class="info"><h3>Павел Киреев</h3><div class="pos">Полузащитник</div></div></div>
+    <div class="card"><div class="photo">КВ</div><div class="info"><h3>Вячеслав Куликов</h3><div class="pos">Полузащитник</div></div></div>
+    <div class="card"><div class="photo">СЗ</div><div class="info"><h3>Семён Завьялов</h3><div class="pos">Полузащитник</div></div></div>
+    <div class="card"><div class="photo">АК</div><div class="info"><h3>Артём Кантеев</h3><div class="pos">Полузащитник</div></div></div>
+    <div class="card"><div class="photo">ЭВ</div><div class="info"><h3>Всеволод Эсметьев</h3><div class="pos">Полузащитник</div></div></div>
+    <div class="card"><div class="photo">ИР</div><div class="info"><h3>Радмир Исхаков</h3><div class="pos">Полузащитник</div></div></div>
+  </div>
+
+  <div class="group-title">Нападающие</div>
+  <div class="players">
+    <div class="card"><div class="photo">МС</div><div class="info"><h3>Савелий Мохов</h3><div class="pos">Нападающий</div></div></div>
+    <div class="card"><div class="photo">ПА</div><div class="info"><h3>Артём Пинков</h3><div class="pos">Нападающий</div></div></div>
+    <div class="card"><div class="photo">НР</div><div class="info"><h3>Никита Росомахин</h3><div class="pos">Нападающий · ⚽ 6</div></div></div>
+    <div class="card"><div class="photo">ЧМ</div><div class="info"><h3>Матвей Чернокрылов</h3><div class="pos">Нападающий · ⚽ 1</div></div></div>
+    <div class="card"><div class="photo">АД</div><div class="info"><h3>Динар Азизов</h3><div class="pos">Нападающий · ⚽ 1</div></div></div>
+  </div>
+</section>
+
+<section id="coach">
+  <h2 class="section-title">Тренерский штаб</h2>
+  <p class="section-sub">Главный тренер команды</p>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">👨‍🏫</div>
+      <h4>Линарис Загреев</h4>
+      <p>Главный тренер «Юниор 2014/2015»</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorers">
+  <h2 class="section-title">Бомбардиры</h2>
+  <p class="section-sub">Голы в официальных матчах</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Игрок</th><th>Позиция</th><th>Голы</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight"><td>1</td><td>Никита Росомахин</td><td>Нападающий</td><td>6</td></tr>
+        <tr><td>2</td><td>Матвей Чернокрылов</td><td>Нападающий</td><td>1</td></tr>
+        <tr><td>3</td><td>Никита Дугалёв</td><td>Вингер</td><td>1</td></tr>
+        <tr><td>4</td><td>Динар Азизов</td><td>Нападающий</td><td>1</td></tr>
+        <tr><td>5</td><td>Матвей Савельев</td><td>Вингер</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="matches">
+  <h2 class="section-title">Матчи</h2>
+  <p class="section-sub">Турнир «Империя футзала» · Федерация футзала Ульяновской области</p>
+  <div class="matches">
+    <div class="match">
+      <div>
+        <div class="teams">Спарта (Шуист) — Юниор 2014/2015</div>
+        <div class="date">Турнир «Империя футзала» · Гол: Росомахин</div>
+      </div>
+      <div class="score">4 : 1</div>
+    </div>
+    <div class="match">
+      <div>
+        <div class="teams">Юниор 2014/2015 — Волга</div>
+        <div class="date">Турнир «Империя футзала»</div>
+      </div>
+      <div class="score">0 : 1</div>
+    </div>
+    <div class="match upcoming">
+      <div>
+        <div class="teams">Юниор 2014/2015 — СШ Центральные</div>
+        <div class="date">Скоро · Турнир «Империя футзала»</div>
+      </div>
+      <div class="score">Скоро</div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <h2 class="section-title">Полезные ссылки</h2>
+  <p class="section-sub">Федерация футзала Ульяновской области · турнир U-13</p>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">🏠</div>
+      <h4>Главная турнира</h4>
+      <p><a href="https://futsal73.ru/tournament/1068010" target="_blank" rel="noopener">futsal73.ru/tournament/1068010</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📊</div>
+      <h4>Таблица</h4>
+      <p><a href="https://futsal73.ru/tournament/1068010/tables" target="_blank" rel="noopener">futsal73.ru/tournament/1068010/tables</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📅</div>
+      <h4>Календарь</h4>
+      <p><a href="https://futsal73.ru/tournament/1068010/calendar" target="_blank" rel="noopener">futsal73.ru/tournament/1068010/calendar</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">👥</div>
+      <h4>Команды</h4>
+      <p><a href="https://futsal73.ru/tournament/1068010/teams" target="_blank" rel="noopener">futsal73.ru/tournament/1068010/teams</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📈</div>
+      <h4>Статистика</h4>
+      <p><a href="https://futsal73.ru/tournament/1068010/stats" target="_blank" rel="noopener">futsal73.ru/tournament/1068010/stats</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">📋</div>
+      <h4>Заявка команды</h4>
+      <p><a href="https://futsal73.ru/tournament/1068010/teams/application?team_id=1549305" target="_blank" rel="noopener">futsal73.ru/.../application?team_id=1549305</a></p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🏆</div>
+      <h4>Империя футзала</h4>
+      <p><a href="https://vk.com/futsal_imperia" target="_blank" rel="noopener">vk.com/futsal_imperia</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <h2 class="section-title">О команде</h2>
+  <p class="section-sub">Кратко о «Юниор 2014/2015»</p>
+  <div class="info-grid">
+    <div class="info-card"><div class="icon">🏙️</div><h4>Город</h4><p>Ульяновск</p></div>
+    <div class="info-card"><div class="icon">🏟️</div><h4>База</h4><p>УСК «Новое Поколение»</p></div>
+    <div class="info-card"><div class="icon">🏆</div><h4>Турнир</h4><p>Турнир «Империя футзала» · Зимнее первенство U-13, Федерация футзала Ульяновской области</p></div>
+    <div class="info-card"><div class="icon">⚽</div><h4>Формат</h4><p>Футзал (мини-футбол)</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="socials"><a href="#">📷</a><a href="#">▶️</a><a href="#">✈️</a></div>
+  <p>© 2025 Юниор 2014/2015 «Новое Поколение», Ульяновск</p>
+</footer>
+
+</body>
+</html>
